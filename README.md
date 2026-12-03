@@ -1,1 +1,1 @@
-# spark-privacy-policy
+# vane-privacy-policy

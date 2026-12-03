@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spark — Privacy Policy &amp; Terms &amp; Conditions</title>
+<title>Vane — Privacy Policy, Terms &amp; Account Deletion</title>
+<meta name="description" content="Privacy Policy, Terms and Conditions, and account deletion instructions for the Vane fitness and workout tracking app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F6FBFA;
@@ -33,6 +34,27 @@
   }
   h1,h2,h3,.wordmark,.eyebrow{font-family:'Sora',sans-serif;}
 
+  /* Arabic typography */
+  html[lang="ar"] body,
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .eyebrow,
+  html[lang="ar"] .btn,
+  html[lang="ar"] .doc-kicker{
+    font-family:'Tajawal','Inter',-apple-system,"Segoe UI",sans-serif;
+  }
+  html[lang="ar"] body{line-height:1.85;}
+  html[lang="ar"] .eyebrow,
+  html[lang="ar"] .doc-kicker{letter-spacing:0;text-transform:none;}
+  html[lang="ar"] .doc-wrap .note{font-style:normal;}
+  /* The brand wordmark stays Latin and left-to-right in both languages */
+  .wordmark,.brand{direction:ltr;font-family:'Sora',sans-serif !important;}
+
+  /* Language visibility: both languages live in the HTML so crawlers and reviewers can read them */
+  html[lang="en"] [data-l="ar"],
+  html[lang="ar"] [data-l="en"]{display:none !important;}
+
   a{color:var(--turquoise-dark);}
 
   /* ---------- Sticky mini nav ---------- */
@@ -43,8 +65,9 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:16px 32px;
-    background:rgba(246,251,250,0.85);
+    gap:16px;
+    padding:14px 32px;
+    background:rgba(246,251,250,0.9);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border);
   }
@@ -63,7 +86,8 @@
     background:var(--turquoise);
     box-shadow:0 0 0 4px var(--turquoise-tint);
   }
-  .topnav nav{display:flex;gap:22px;}
+  .nav-right{display:flex;align-items:center;gap:20px;}
+  .topnav nav{display:flex;gap:20px;}
   .topnav nav a{
     font-size:0.9rem;
     font-weight:600;
@@ -72,18 +96,43 @@
     padding:6px 2px;
     border-bottom:2px solid transparent;
     transition:color .2s, border-color .2s;
+    white-space:nowrap;
   }
   .topnav nav a:hover{color:var(--turquoise-dark);border-color:var(--turquoise);}
 
+  .lang-switch{
+    display:inline-flex;
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:999px;
+    padding:3px;
+    direction:ltr;
+  }
+  .lang-switch button{
+    font:inherit;
+    font-size:0.82rem;
+    font-weight:700;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:5px 13px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .15s, color .15s;
+  }
+  .lang-switch button[data-set="ar"]{font-family:'Tajawal',sans-serif;}
+  .lang-switch button[aria-pressed="true"]{background:var(--turquoise);color:#fff;}
+  .lang-switch button:focus-visible{outline:3px solid var(--turquoise-dark);outline-offset:2px;}
+
   /* ---------- Hero ---------- */
   .hero{
-    min-height:88vh;
+    min-height:58vh;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
     text-align:center;
-    padding:60px 24px;
+    padding:56px 24px 48px;
     position:relative;
     overflow:hidden;
   }
@@ -92,7 +141,7 @@
     position:absolute;
     width:900px;height:900px;
     background:radial-gradient(circle, var(--turquoise-tint) 0%, rgba(227,247,244,0) 70%);
-    top:-380px;left:50%;
+    top:-420px;left:50%;
     transform:translateX(-50%);
     z-index:0;
   }
@@ -106,11 +155,11 @@
     background:var(--turquoise-tint);
     padding:7px 16px;
     border-radius:999px;
-    margin-bottom:28px;
+    margin-bottom:24px;
   }
   .wordmark{
     position:relative;z-index:1;
-    font-size:clamp(3rem, 9vw, 5.4rem);
+    font-size:clamp(3rem, 9vw, 5rem);
     font-weight:800;
     letter-spacing:-0.04em;
     color:var(--turquoise-deep);
@@ -120,8 +169,8 @@
   .wordmark span{color:var(--turquoise);}
   .pulse-line{
     position:relative;z-index:1;
-    width:280px;
-    margin:18px 0 22px;
+    width:260px;
+    margin:16px 0 18px;
     opacity:0.9;
   }
   .pulse-line path{
@@ -140,12 +189,12 @@
     max-width:480px;
     color:var(--muted);
     font-size:1.05rem;
-    margin:0 0 40px;
+    margin:0 0 32px;
   }
   .hero-actions{
     position:relative;z-index:1;
     display:flex;
-    gap:16px;
+    gap:14px;
     flex-wrap:wrap;
     justify-content:center;
   }
@@ -153,7 +202,7 @@
     font-family:'Sora',sans-serif;
     font-weight:600;
     font-size:0.95rem;
-    padding:14px 28px;
+    padding:13px 26px;
     border-radius:12px;
     text-decoration:none;
     display:inline-flex;
@@ -175,38 +224,19 @@
   }
   .btn-ghost:hover{border-color:var(--turquoise);transform:translateY(-2px);}
 
-  .scroll-cue{
-    position:absolute;
-    bottom:28px;left:50%;
-    transform:translateX(-50%);
-    color:var(--muted);
-    font-size:0.78rem;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    display:flex;flex-direction:column;align-items:center;gap:8px;
-  }
-  .scroll-cue .chev{
-    width:10px;height:10px;
-    border-right:2px solid var(--muted);
-    border-bottom:2px solid var(--muted);
-    transform:rotate(45deg);
-    animation:bob 1.8s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(45deg);}50%{transform:translateY(6px) rotate(45deg);}}
-
   /* ---------- Document sections ---------- */
   .doc-section{
-    padding:90px 24px 40px;
-    scroll-margin-top:74px;
+    padding:64px 24px 24px;
+    scroll-margin-top:70px;
   }
   .doc-wrap{
-    max-width:740px;
+    max-width:760px;
     margin:0 auto;
     background:var(--surface);
     border:1px solid var(--border);
     border-radius:24px;
     box-shadow:var(--shadow);
-    padding:56px 56px 64px;
+    padding:56px 56px 56px;
   }
   .doc-kicker{
     display:inline-block;
@@ -225,32 +255,33 @@
     margin:0 0 10px;
     letter-spacing:-0.02em;
     color:var(--turquoise-deep);
+    line-height:1.25;
   }
+  html[lang="ar"] .doc-wrap h1{letter-spacing:0;}
   .doc-meta{
     color:var(--muted);
     font-size:0.88rem;
-    margin-bottom:36px;
-    padding-bottom:28px;
+    margin-bottom:28px;
+    padding-bottom:24px;
     border-bottom:1px solid var(--border);
   }
   .doc-wrap h2{
     font-size:1.08rem;
-    font-family:'Sora',sans-serif;
     color:var(--turquoise-deep);
     margin-top:38px;
     margin-bottom:12px;
-    padding-left:14px;
-    border-left:3px solid var(--turquoise);
+    padding-inline-start:14px;
+    border-inline-start:3px solid var(--turquoise);
+    scroll-margin-top:84px;
   }
   .doc-wrap h3{
     font-size:0.98rem;
-    font-family:'Sora',sans-serif;
     color:var(--ink);
     margin-top:22px;
     margin-bottom:8px;
   }
   .doc-wrap p{margin:12px 0;color:var(--ink);}
-  .doc-wrap ul{margin:8px 0 16px;padding-left:22px;}
+  .doc-wrap ul,.doc-wrap ol{margin:8px 0 16px;padding-inline-start:22px;}
   .doc-wrap li{margin:6px 0;}
   .doc-wrap .note{
     font-style:italic;
@@ -261,6 +292,15 @@
     padding:10px 14px;
     margin:14px 0;
   }
+  .doc-wrap .warn{
+    font-size:0.92rem;
+    background:#FFF6E5;
+    border:1px solid #F3DBA6;
+    color:#5A4310;
+    border-radius:10px;
+    padding:12px 14px;
+    margin:14px 0;
+  }
   .doc-wrap code{
     background:var(--turquoise-tint);
     border:1px solid var(--border);
@@ -268,7 +308,50 @@
     border-radius:6px;
     font-size:0.88em;
     color:var(--turquoise-deep);
+    direction:ltr;
+    unicode-bidi:isolate;
   }
+  .doc-wrap table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+    margin:14px 0 18px;
+  }
+  .doc-wrap th,.doc-wrap td{
+    text-align:start;
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+    vertical-align:top;
+  }
+  .doc-wrap th{
+    background:var(--turquoise-tint);
+    color:var(--turquoise-deep);
+    font-weight:700;
+  }
+  .toc{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 20px;
+    margin:0 0 8px;
+    font-size:0.92rem;
+  }
+  .toc-title{
+    margin:0 0 6px !important;
+    font-weight:700;
+    color:var(--turquoise-deep) !important;
+  }
+  .toc ol{
+    margin:0;
+    padding-inline-start:0;
+    list-style:none;
+    columns:2;
+    column-gap:28px;
+  }
+  .toc li{margin:3px 0;break-inside:avoid;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .doc-actions{margin:18px 0 6px;}
   .doc-footer{
     margin-top:40px;
     padding-top:24px;
@@ -279,18 +362,11 @@
     gap:12px;
     flex-wrap:wrap;
   }
-  .back-top{
+  .back-top,.switch-doc{
     font-size:0.85rem;
     font-weight:600;
     color:var(--turquoise-dark);
     text-decoration:none;
-  }
-  .switch-doc{
-    font-size:0.85rem;
-    font-weight:600;
-    color:var(--turquoise-dark);
-    text-decoration:none;
-    display:inline-flex;align-items:center;gap:6px;
   }
 
   footer.site-footer{
@@ -300,379 +376,927 @@
     padding:40px 24px 60px;
   }
 
-  @media (max-width:640px){
-    .topnav{padding:14px 18px;}
-    .topnav nav{gap:12px;}
-    .doc-wrap{padding:34px 22px 44px;border-radius:18px;}
-    .doc-section{padding:60px 14px 20px;}
+  @media (max-width:760px){
+    .topnav{padding:12px 16px;flex-wrap:wrap;}
+    .nav-right{width:100%;justify-content:space-between;gap:10px;}
+    .topnav nav{gap:12px;overflow-x:auto;}
+    .topnav nav a{font-size:0.82rem;}
+    .doc-wrap{padding:32px 20px 40px;border-radius:18px;}
+    .doc-section{padding:48px 14px 16px;scroll-margin-top:110px;}
+    .doc-wrap h2{scroll-margin-top:120px;}
+    .toc ol{columns:1;}
+    .doc-wrap h1{font-size:1.6rem;}
   }
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
     html{scroll-behavior:auto;}
   }
+
+  @media print{
+    .topnav,.hero,.lang-switch,.doc-footer,.doc-actions{display:none !important;}
+    body{background:#fff;}
+    .doc-wrap{box-shadow:none;border:0;padding:0;}
+    .doc-section{padding:0;}
+  }
 </style>
 </head>
 <body>
 
 <div class="topnav">
-  <a href="#top" class="brand"><span class="dot"></span> Spark</a>
-  <nav>
-    <a href="#privacy">Privacy Policy</a>
-    <a href="#terms">Terms &amp; Conditions</a>
-  </nav>
+  <a href="#top" class="brand"><span class="dot"></span> Vane</a>
+  <div class="nav-right">
+    <nav aria-label="Legal pages">
+      <a href="#privacy"><span data-l="en">Privacy Policy</span><span data-l="ar">سياسة الخصوصية</span></a>
+      <a href="#terms"><span data-l="en">Terms</span><span data-l="ar">الشروط والأحكام</span></a>
+      <a href="#delete-account"><span data-l="en">Delete Account</span><span data-l="ar">حذف الحساب</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / اللغة">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
 </div>
 
 <section class="hero" id="top">
-  <span class="eyebrow">Fitness &amp; Workout Tracking</span>
-  <h1 class="wordmark">Spark<span>.</span></h1>
+  <span class="eyebrow"><span data-l="en">Fitness &amp; Workout Tracking</span><span data-l="ar">تتبّع اللياقة والتمارين</span></span>
+  <h1 class="wordmark">Vane<span>.</span></h1>
 
-  <svg class="pulse-line" viewBox="0 0 280 40" xmlns="http://www.w3.org/2000/svg">
+  <svg class="pulse-line" viewBox="0 0 280 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M0 20 H60 L80 5 L100 35 L120 12 L135 20 H180 L195 28 L210 8 L225 20 H280" />
   </svg>
 
-  <p class="tagline">Simple by design. Powerful by progress. Made to keep you going.</p>
+  <p class="tagline">
+    <span data-l="en">Simple by design. Powerful by progress. Made to keep you going.</span>
+    <span data-l="ar">بسيط في تصميمه، قوي بتقدّمك، وصُنع ليبقيك مستمرًا.</span>
+  </p>
 
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#privacy">Privacy Policy</a>
-    <a class="btn btn-ghost" href="#terms">Terms &amp; Conditions</a>
+    <a class="btn btn-primary" href="#privacy"><span data-l="en">Privacy Policy</span><span data-l="ar">سياسة الخصوصية</span></a>
+    <a class="btn btn-ghost" href="#terms"><span data-l="en">Terms &amp; Conditions</span><span data-l="ar">الشروط والأحكام</span></a>
+    <a class="btn btn-ghost" href="#delete-account"><span data-l="en">Delete Account</span><span data-l="ar">حذف الحساب</span></a>
   </div>
-
-  <div class="scroll-cue"><span>Scroll</span><span class="chev"></span></div>
 </section>
 
 <!-- ===================== PRIVACY POLICY ===================== -->
 <section class="doc-section" id="privacy">
   <div class="doc-wrap">
-    <span class="doc-kicker">Legal</span>
-    <h1>Privacy Policy for Spark</h1>
-    <div class="doc-meta">
-      Effective Date: June 22, 2026<br>
-      Last Updated: June 22, 2026
+
+    <!-- ---------- English ---------- -->
+    <div data-l="en" lang="en" dir="ltr" class="lang-block" data-doc="privacy">
+      <span class="doc-kicker">Legal</span>
+      <h1>Privacy Policy for Vane</h1>
+      <div class="doc-meta">
+        Effective Date: June 22, 2026<br>
+        Last Updated: December 3, 2026
+      </div>
+
+      <p>This Privacy Policy explains how Vane ("we," "our," or "us") collects, uses, stores, shares, and protects your information when you use our Android mobile application (the "App"). By using the App, you acknowledge this policy.</p>
+
+      <nav class="toc" data-toc aria-label="Contents"></nav>
+
+      <h2>1. Who We Are</h2>
+      <p>Vane is developed and operated by <strong>Mohamed Ben Lombark</strong>, an individual developer based in Ain El Melh, M'Sila, Algeria. For any privacy question or request, contact us at <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a>.</p>
+
+      <h2>2. Information We Collect</h2>
+
+      <h3>Account Information</h3>
+      <p>When you create an account using Email or Google Sign-In, we may collect:</p>
+      <ul>
+        <li>Full name</li>
+        <li>Email address</li>
+        <li>Gender</li>
+        <li>Weight</li>
+        <li>Authentication data (Google OAuth or password-based login)</li>
+      </ul>
+      <p class="note">When you sign in with Google, we receive basic profile information such as your name and email address. We never receive your Google password.</p>
+
+      <h3>Workout and Activity Data</h3>
+      <p>Vane lets you track your fitness progress. We collect:</p>
+      <ul>
+        <li>Workout data you enter manually (exercises, sets, repetitions, weights, rest timer settings)</li>
+        <li>Exercise history</li>
+        <li>Fitness tracking and progress data within the App</li>
+        <li>Your in-app preferences and settings</li>
+      </ul>
+      <p class="note">This data is used only for personal tracking and App functionality. Weight and workout data are never used for advertising.</p>
+
+      <h3>Usage Data (Analytics)</h3>
+      <p>We collect limited usage data to improve the App, including:</p>
+      <ul>
+        <li>App interactions and feature usage</li>
+        <li>Session duration</li>
+        <li>Device and technical information (model, OS version, App events)</li>
+      </ul>
+      <p class="note">This data is collected using Google Analytics.</p>
+
+      <h3>Notifications</h3>
+      <p>If you enable notifications, we may collect:</p>
+      <ul>
+        <li>Device notification tokens</li>
+        <li>Notification preferences</li>
+      </ul>
+
+      <h3>Subscription Information</h3>
+      <p>If you subscribe, we receive your subscription status and purchase identifiers through RevenueCat and Google Play, so we can unlock premium features. We do not receive your payment card details.</p>
+
+      <h2>3. We Do NOT Collect</h2>
+      <p>We do not collect:</p>
+      <ul>
+        <li>Advertising data (there are no ads in the App)</li>
+        <li>Social media data</li>
+        <li>Contacts</li>
+        <li>Location data</li>
+        <li>Photos or media files</li>
+        <li>External health platform data (e.g., Google Fit)</li>
+      </ul>
+      <p>We do not sell your data and we do not use it for advertising or profiling purposes.</p>
+
+      <h2>4. How We Use Your Information</h2>
+      <p>We use your information to:</p>
+      <ul>
+        <li>Provide and operate the Vane App</li>
+        <li>Create and manage user accounts and sign you in</li>
+        <li>Store and sync your workout progress across your sessions and devices</li>
+        <li>Process and verify subscriptions</li>
+        <li>Improve App performance, fix bugs, and enhance user experience</li>
+        <li>Analyze usage trends via Google Analytics</li>
+        <li>Send optional notifications you have enabled</li>
+        <li>Respond to your support requests and comply with legal obligations</li>
+      </ul>
+
+      <h2>5. Data Storage and Infrastructure</h2>
+      <p>We use Supabase as our backend infrastructure provider to securely store and manage user data.</p>
+      <p>Supabase acts as a data processor and processes data on our behalf for:</p>
+      <ul>
+        <li>Authentication</li>
+        <li>Database storage</li>
+        <li>Data synchronization</li>
+        <li>App functionality</li>
+      </ul>
+      <p>We implement security measures including Row Level Security (RLS) so that each user can only access their own data.</p>
+
+      <h2>6. Payments and Subscriptions</h2>
+      <p>Vane offers paid subscriptions. Payments are handled securely through the Google Play Store, and subscription status is managed with RevenueCat.</p>
+      <p>We do not store or process payment card information directly. Billing, renewal, and refunds are governed by Google Play.</p>
+
+      <h2>7. Data Sharing</h2>
+      <p>We do not sell your personal data.</p>
+      <p>We only share data with trusted third-party service providers, strictly for App functionality:</p>
+      <table>
+        <thead><tr><th>Provider</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>Backend database, authentication, and data synchronization</td></tr>
+          <tr><td>Google Analytics</td><td>Usage analytics</td></tr>
+          <tr><td>Google</td><td>Sign-In, Google Play payments, and notification delivery on Android</td></tr>
+          <tr><td>RevenueCat</td><td>Subscription management</td></tr>
+        </tbody>
+      </table>
+      <p>These providers process only the minimum data required to perform their services and are bound by their own privacy and security policies.</p>
+      <p class="note">RevenueCat does not receive or store payment card details.</p>
+      <p>We may also disclose information if required to do so by law or a valid legal request, or to protect the rights, safety, and security of our users and the App.</p>
+
+      <h2>8. International Data Transfers</h2>
+      <p>Our service providers may process and store data on servers located outside Algeria. By using the App, you understand that your data may be transferred to and processed in other countries, where we rely on our providers' security and privacy commitments to protect it.</p>
+
+      <h2>9. Data Retention</h2>
+      <p>We retain your data only as long as your account is active or as required to provide our services.</p>
+      <p>If you delete your account:</p>
+      <ul>
+        <li>Your data is immediately removed from active systems</li>
+        <li>Encrypted backup copies may remain for up to 15 days</li>
+        <li>After that, all data is permanently deleted from backups</li>
+      </ul>
+      <p>We may keep limited information if we are legally required to do so (for example, for records of a purchase held by Google Play).</p>
+
+      <h2>10. Data Security</h2>
+      <p>We use appropriate technical and organizational measures to protect your data, including:</p>
+      <ul>
+        <li>Secure backend infrastructure (Supabase)</li>
+        <li>Row Level Security (RLS)</li>
+        <li>Encryption in transit and at rest (where applicable)</li>
+      </ul>
+      <p>However, no system is completely secure, and we cannot guarantee absolute security. Please keep your account credentials confidential.</p>
+
+      <h2>11. Your Rights and Choices</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li>Access your personal data</li>
+        <li>Update or correct your data</li>
+        <li>Request deletion of your data</li>
+        <li>Disable notifications at any time in your device settings</li>
+        <li>Withdraw from analytics by contacting us</li>
+      </ul>
+      <p>You can delete your account at any time directly in the App via:</p>
+      <p><code>Settings &gt; Account &gt; Delete Account</code></p>
+      <p>If you cannot access the App, you can request deletion through the web instructions on our <a href="#delete-account">Delete Account</a> page or by emailing us.</p>
+
+      <h2>12. Children's Privacy</h2>
+      <p>Vane is not directed to children under 13. We do not knowingly collect personal data from children under this age.</p>
+      <p>If we discover such data has been collected, we will delete it promptly. If you believe a child has provided us with personal data, please contact us.</p>
+
+      <h2>13. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time.</p>
+      <p>Changes will be published on this page and in the App with an updated "Last Updated" date. Continued use of the App after a change means you accept the updated policy.</p>
+
+      <h2>14. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, contact us at:</p>
+      <ul>
+        <li>Developer: Mohamed Ben Lombark, Ain El Melh, M'Sila, Algeria</li>
+        <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; Back to top</a>
+        <a class="switch-doc" href="#terms">Read the Terms &amp; Conditions &rarr;</a>
+      </div>
     </div>
 
-    <p>This Privacy Policy explains how Spark ("we," "our," or "us") collects, uses, stores, and protects your information when you use our mobile application.</p>
+    <!-- ---------- Arabic ---------- -->
+    <div data-l="ar" lang="ar" dir="rtl" class="lang-block" data-doc="privacy">
+      <span class="doc-kicker">قانوني</span>
+      <h1>سياسة الخصوصية لتطبيق Vane</h1>
+      <div class="doc-meta">
+        تاريخ السريان: 22 جوان 2026<br>
+        آخر تحديث: 3 ديسمبر 2026
+      </div>
 
-    <h2>1. Information We Collect</h2>
+      <p>توضّح سياسة الخصوصية هذه كيف يقوم Vane («نحن» أو «لنا») بجمع معلوماتك واستخدامها وتخزينها ومشاركتها وحمايتها عند استخدامك لتطبيقنا على نظام أندرويد («التطبيق»). باستخدامك التطبيق فإنك تقرّ بعلمك بهذه السياسة.</p>
 
-    <h3>Account Information</h3>
-    <p>When you create an account using Email or Google Sign-In, we may collect:</p>
-    <ul>
-      <li>Full name</li>
-      <li>Email address</li>
-      <li>Gender</li>
-      <li>Weight</li>
-      <li>Authentication data (Google OAuth or password-based login)</li>
-    </ul>
-    <p class="note">When you sign in with Google, we receive basic profile information such as your name and email address.</p>
+      <nav class="toc" data-toc aria-label="المحتويات"></nav>
 
-    <h3>Workout and Activity Data</h3>
-    <p>Spark allows users to track fitness progress. We collect:</p>
-    <ul>
-      <li>Manually entered workout data</li>
-      <li>Exercise history</li>
-      <li>Fitness tracking and progress data within the app</li>
-    </ul>
-    <p class="note">This data is used only for personal tracking and app functionality.</p>
+      <h2>1. من نحن</h2>
+      <p>يقوم بتطوير تطبيق Vane وتشغيله <strong>Mohamed Ben Lombark</strong>، وهو مطوّر فردي مقيم في عين الملح، ولاية المسيلة، الجزائر. لأي سؤال أو طلب يتعلق بالخصوصية، راسلنا على <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a>.</p>
 
-    <h3>Usage Data (Analytics)</h3>
-    <p>We collect limited usage data to improve the app, including:</p>
-    <ul>
-      <li>App interactions and feature usage</li>
-      <li>Session duration</li>
-      <li>Device and technical information (model, OS version, app events)</li>
-    </ul>
-    <p class="note">This data is collected using Google Analytics.</p>
+      <h2>2. المعلومات التي نجمعها</h2>
 
-    <h3>Notifications</h3>
-    <p>If you enable notifications, we may collect:</p>
-    <ul>
-      <li>Device notification tokens</li>
-      <li>Notification preferences</li>
-    </ul>
+      <h3>معلومات الحساب</h3>
+      <p>عند إنشاء حساب بالبريد الإلكتروني أو بتسجيل الدخول عبر Google، قد نجمع:</p>
+      <ul>
+        <li>الاسم الكامل</li>
+        <li>عنوان البريد الإلكتروني</li>
+        <li>الجنس</li>
+        <li>الوزن</li>
+        <li>بيانات المصادقة (تسجيل الدخول عبر Google OAuth أو بكلمة مرور)</li>
+      </ul>
+      <p class="note">عند تسجيل الدخول عبر Google نستلم معلومات الملف الشخصي الأساسية مثل اسمك وبريدك الإلكتروني. نحن لا نستلم كلمة مرور حسابك في Google أبدًا.</p>
 
-    <h2>2. Data Storage and Infrastructure</h2>
-    <p>We use Supabase as our backend infrastructure provider to securely store and manage user data.</p>
-    <p>Supabase acts as a data processor and processes data on our behalf for:</p>
-    <ul>
-      <li>Authentication</li>
-      <li>Database storage</li>
-      <li>Data synchronization</li>
-      <li>App functionality</li>
-    </ul>
-    <p>We implement security measures including Row Level Security (RLS) to ensure users can only access their own data.</p>
+      <h3>بيانات التمارين والنشاط</h3>
+      <p>يتيح لك Vane تتبّع تقدّمك الرياضي. نجمع:</p>
+      <ul>
+        <li>بيانات التمارين التي تُدخلها يدويًا (التمارين، المجموعات، التكرارات، الأوزان، إعدادات مؤقّت الراحة)</li>
+        <li>سجلّ التمارين</li>
+        <li>بيانات التتبّع والتقدّم داخل التطبيق</li>
+        <li>تفضيلاتك وإعداداتك داخل التطبيق</li>
+      </ul>
+      <p class="note">تُستخدم هذه البيانات فقط للتتبّع الشخصي ولتشغيل وظائف التطبيق. لا تُستخدم بيانات الوزن والتمارين لأغراض إعلانية أبدًا.</p>
 
-    <h2>3. We Do NOT Collect</h2>
-    <p>We do not collect:</p>
-    <ul>
-      <li>Advertising data (no ads in the app)</li>
-      <li>Social media data</li>
-      <li>Contacts</li>
-      <li>Location data</li>
-      <li>Photos or media files</li>
-      <li>External health platform data (e.g., Google Fit)</li>
-    </ul>
-    <p>We do not use your data for advertising or profiling purposes.</p>
+      <h3>بيانات الاستخدام (التحليلات)</h3>
+      <p>نجمع بيانات استخدام محدودة لتحسين التطبيق، وتشمل:</p>
+      <ul>
+        <li>التفاعل مع التطبيق واستخدام الميزات</li>
+        <li>مدة الجلسات</li>
+        <li>معلومات الجهاز والمعلومات التقنية (الطراز، إصدار النظام، أحداث التطبيق)</li>
+      </ul>
+      <p class="note">تُجمع هذه البيانات باستخدام Google Analytics.</p>
 
-    <h2>4. How We Use Your Information</h2>
-    <p>We use your information to:</p>
-    <ul>
-      <li>Provide and operate the Spark app</li>
-      <li>Create and manage user accounts</li>
-      <li>Store and sync workout progress</li>
-      <li>Improve app performance and user experience</li>
-      <li>Analyze usage trends via Google Analytics</li>
-      <li>Send optional notifications</li>
-    </ul>
+      <h3>الإشعارات</h3>
+      <p>إذا فعّلت الإشعارات، قد نجمع:</p>
+      <ul>
+        <li>رموز الإشعارات الخاصة بجهازك</li>
+        <li>تفضيلات الإشعارات</li>
+      </ul>
 
-    <h2>5. Payments and Subscriptions</h2>
-    <p>Spark offers paid subscriptions. Payments are handled securely through the Google Play Store.</p>
-    <p>We do not store or process payment information directly.</p>
+      <h3>معلومات الاشتراك</h3>
+      <p>إذا اشتركت، نستلم حالة اشتراكك ومعرّفات الشراء عبر RevenueCat وGoogle Play لنتمكّن من تفعيل الميزات المدفوعة. نحن لا نستلم بيانات بطاقتك المصرفية.</p>
 
-    <h2>6. Data Sharing</h2>
-    <p>We do not sell your personal data.</p>
-    <p>We only share data with trusted third-party service providers strictly for app functionality:</p>
-    <ul>
-      <li>Supabase (backend database and authentication)</li>
-      <li>Google Analytics (usage analytics)</li>
-      <li>Google (authentication and payments via Google Play)</li>
-      <li>RevenueCat (subscription management)</li>
-    </ul>
-    <p>These providers process only the minimum data required to perform their services and are bound by their own privacy and security policies.</p>
-    <p class="note">RevenueCat does not receive or store payment card details.</p>
+      <h2>3. ما لا نجمعه</h2>
+      <p>نحن لا نجمع:</p>
+      <ul>
+        <li>بيانات إعلانية (لا توجد إعلانات في التطبيق)</li>
+        <li>بيانات وسائل التواصل الاجتماعي</li>
+        <li>جهات الاتصال</li>
+        <li>بيانات الموقع</li>
+        <li>الصور أو ملفات الوسائط</li>
+        <li>بيانات منصات الصحة الخارجية (مثل Google Fit)</li>
+      </ul>
+      <p>نحن لا نبيع بياناتك ولا نستخدمها لأغراض الإعلان أو التنميط.</p>
 
-    <h2>7. Data Retention</h2>
-    <p>We retain your data only as long as your account is active or as required to provide our services.</p>
-    <p>If you delete your account:</p>
-    <ul>
-      <li>Your data is immediately removed from active systems</li>
-      <li>Encrypted backup copies may remain for up to 15 days</li>
-      <li>After that, all data is permanently deleted from backups</li>
-    </ul>
+      <h2>4. كيف نستخدم معلوماتك</h2>
+      <p>نستخدم معلوماتك من أجل:</p>
+      <ul>
+        <li>توفير تطبيق Vane وتشغيله</li>
+        <li>إنشاء الحسابات وإدارتها وتسجيل دخولك</li>
+        <li>تخزين تقدّمك الرياضي ومزامنته بين جلساتك وأجهزتك</li>
+        <li>معالجة الاشتراكات والتحقق منها</li>
+        <li>تحسين أداء التطبيق وإصلاح الأخطاء وتطوير تجربة المستخدم</li>
+        <li>تحليل اتجاهات الاستخدام عبر Google Analytics</li>
+        <li>إرسال الإشعارات الاختيارية التي فعّلتها</li>
+        <li>الرد على طلبات الدعم والامتثال للالتزامات القانونية</li>
+      </ul>
 
-    <h2>8. Data Security</h2>
-    <p>We use appropriate technical and organizational measures to protect your data, including:</p>
-    <ul>
-      <li>Secure backend infrastructure (Supabase)</li>
-      <li>Row Level Security (RLS)</li>
-      <li>Encryption in transit and at rest (where applicable)</li>
-    </ul>
-    <p>However, no system is completely secure, and we cannot guarantee absolute security.</p>
+      <h2>5. تخزين البيانات والبنية التقنية</h2>
+      <p>نستخدم Supabase كمزوّد للبنية الخلفية لتخزين بيانات المستخدمين وإدارتها بأمان.</p>
+      <p>تعمل Supabase كجهة معالجة للبيانات نيابةً عنا، وذلك من أجل:</p>
+      <ul>
+        <li>المصادقة</li>
+        <li>تخزين قاعدة البيانات</li>
+        <li>مزامنة البيانات</li>
+        <li>تشغيل وظائف التطبيق</li>
+      </ul>
+      <p>نطبّق إجراءات أمنية منها الأمان على مستوى الصفوف (Row Level Security – RLS) لضمان أن كل مستخدم لا يصل إلا إلى بياناته الخاصة.</p>
 
-    <h2>9. Your Rights</h2>
-    <p>You have the right to:</p>
-    <ul>
-      <li>Access your personal data</li>
-      <li>Update or correct your data</li>
-      <li>Request deletion of your data</li>
-    </ul>
-    <p>You can delete your account at any time via:</p>
-    <p><code>Settings &gt; Account &gt; Delete Account</code></p>
-    <p>Or contact us for assistance.</p>
+      <h2>6. المدفوعات والاشتراكات</h2>
+      <p>يقدّم Vane اشتراكات مدفوعة. تتم معالجة المدفوعات بأمان عبر متجر Google Play، وتُدار حالة الاشتراك عبر RevenueCat.</p>
+      <p>نحن لا نخزّن معلومات بطاقات الدفع ولا نعالجها مباشرة. تخضع الفوترة والتجديد واسترداد المبالغ لسياسات Google Play.</p>
 
-    <h2>10. Children's Privacy</h2>
-    <p>Spark is not directed to children under 13. We do not knowingly collect personal data from children under this age.</p>
-    <p>If we discover such data has been collected, we will delete it promptly.</p>
+      <h2>7. مشاركة البيانات</h2>
+      <p>نحن لا نبيع بياناتك الشخصية.</p>
+      <p>نشارك البيانات فقط مع مزوّدي خدمات موثوقين من أطراف ثالثة، وبما يخدم وظائف التطبيق حصرًا:</p>
+      <table>
+        <thead><tr><th>المزوّد</th><th>الغرض</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>قاعدة البيانات الخلفية والمصادقة ومزامنة البيانات</td></tr>
+          <tr><td>Google Analytics</td><td>تحليلات الاستخدام</td></tr>
+          <tr><td>Google</td><td>تسجيل الدخول ومدفوعات Google Play وإيصال الإشعارات على أندرويد</td></tr>
+          <tr><td>RevenueCat</td><td>إدارة الاشتراكات</td></tr>
+        </tbody>
+      </table>
+      <p>يعالج هؤلاء المزوّدون الحد الأدنى من البيانات اللازمة لأداء خدماتهم، وهم ملزمون بسياسات الخصوصية والأمان الخاصة بهم.</p>
+      <p class="note">لا تستلم RevenueCat بيانات بطاقات الدفع ولا تخزّنها.</p>
+      <p>قد نفصح عن المعلومات أيضًا إذا طُلب منا ذلك بموجب القانون أو بطلب قانوني صحيح، أو لحماية حقوق مستخدمينا وسلامتهم وأمن التطبيق.</p>
 
-    <h2>11. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time.</p>
-    <p>Changes will be posted in the app with an updated "Last Updated" date.</p>
+      <h2>8. نقل البيانات دوليًا</h2>
+      <p>قد يعالج مزوّدو الخدمات لدينا البيانات ويخزّنونها على خوادم تقع خارج الجزائر. باستخدامك التطبيق تدرك أنه قد يتم نقل بياناتك ومعالجتها في دول أخرى، ونعتمد في حمايتها على التزامات مزوّدينا بالأمان والخصوصية.</p>
 
-    <h2>12. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, contact us at:</p>
-    <ul>
-      <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
-    </ul>
+      <h2>9. الاحتفاظ بالبيانات</h2>
+      <p>نحتفظ ببياناتك فقط ما دام حسابك نشطًا أو بالقدر اللازم لتقديم خدماتنا.</p>
+      <p>إذا حذفت حسابك:</p>
+      <ul>
+        <li>تُزال بياناتك فورًا من الأنظمة النشطة</li>
+        <li>قد تبقى نسخ احتياطية مشفّرة لمدة تصل إلى 15 يومًا</li>
+        <li>بعد ذلك تُحذف جميع البيانات نهائيًا من النسخ الاحتياطية</li>
+      </ul>
+      <p>قد نحتفظ بمعلومات محدودة إذا كان القانون يُلزمنا بذلك (مثل سجلّات عملية الشراء لدى Google Play).</p>
 
-    <div class="doc-footer">
-      <a class="back-top" href="#top">&uarr; Back to top</a>
-      <a class="switch-doc" href="#terms">Read the Terms &amp; Conditions &rarr;</a>
+      <h2>10. أمان البيانات</h2>
+      <p>نستخدم إجراءات تقنية وتنظيمية مناسبة لحماية بياناتك، منها:</p>
+      <ul>
+        <li>بنية خلفية آمنة (Supabase)</li>
+        <li>الأمان على مستوى الصفوف (RLS)</li>
+        <li>التشفير أثناء النقل وعند التخزين (حيثما ينطبق)</li>
+      </ul>
+      <p>ومع ذلك، لا يوجد نظام آمن تمامًا، ولا يمكننا ضمان أمان مطلق. يُرجى إبقاء بيانات دخولك سرّية.</p>
+
+      <h2>11. حقوقك وخياراتك</h2>
+      <p>يحق لك:</p>
+      <ul>
+        <li>الاطلاع على بياناتك الشخصية</li>
+        <li>تحديث بياناتك أو تصحيحها</li>
+        <li>طلب حذف بياناتك</li>
+        <li>إيقاف الإشعارات في أي وقت من إعدادات جهازك</li>
+        <li>الانسحاب من التحليلات بالتواصل معنا</li>
+      </ul>
+      <p>يمكنك حذف حسابك في أي وقت من داخل التطبيق عبر:</p>
+      <p><code>Settings &gt; Account &gt; Delete Account</code></p>
+      <p>وإذا تعذّر عليك الوصول إلى التطبيق، يمكنك طلب الحذف عبر التعليمات الموجودة في صفحة <a href="#delete-account">حذف الحساب</a> أو بمراسلتنا بالبريد الإلكتروني.</p>
+
+      <h2>12. خصوصية الأطفال</h2>
+      <p>تطبيق Vane غير موجّه للأطفال دون سن 13 عامًا، ولا نجمع عمدًا بيانات شخصية من الأطفال دون هذا السن.</p>
+      <p>إذا اكتشفنا أن بيانات كهذه قد جُمعت فسنحذفها فورًا. وإذا كنت تعتقد أن طفلًا قدّم لنا بيانات شخصية، فيُرجى التواصل معنا.</p>
+
+      <h2>13. التغييرات على هذه السياسة</h2>
+      <p>قد نحدّث سياسة الخصوصية هذه من وقت لآخر.</p>
+      <p>ستُنشر التغييرات في هذه الصفحة وفي التطبيق مع تحديث تاريخ «آخر تحديث». ويعني استمرارك في استخدام التطبيق بعد التغيير قبولك للسياسة المحدّثة.</p>
+
+      <h2>14. تواصل معنا</h2>
+      <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، تواصل معنا عبر:</p>
+      <ul>
+        <li>المطوّر: Mohamed Ben Lombark، عين الملح، المسيلة، الجزائر</li>
+        <li>البريد الإلكتروني: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; العودة إلى الأعلى</a>
+        <a class="switch-doc" href="#terms">قراءة الشروط والأحكام &larr;</a>
+      </div>
     </div>
+
   </div>
 </section>
 
 <!-- ===================== TERMS & CONDITIONS ===================== -->
 <section class="doc-section" id="terms">
   <div class="doc-wrap">
-    <span class="doc-kicker">Legal</span>
-    <h1>Terms &amp; Conditions for Spark</h1>
-    <div class="doc-meta">
-      Effective Date: June 22, 2026<br>
-      Last Updated: June 22, 2026
+
+    <!-- ---------- English ---------- -->
+    <div data-l="en" lang="en" dir="ltr" class="lang-block" data-doc="terms">
+      <span class="doc-kicker">Legal</span>
+      <h1>Terms &amp; Conditions for Vane</h1>
+      <div class="doc-meta">
+        Effective Date: June 22, 2026<br>
+        Last Updated: December 3, 2026
+      </div>
+
+      <p>These Terms and Conditions ("Terms") govern your use of the Vane Android application ("App," "we," "our," or "us"), operated by Mohamed Ben Lombark, an individual developer based in Ain El Melh, M'Sila, Algeria ("Developer"). By downloading, accessing, or using Vane, you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, please do not use the App.</p>
+
+      <nav class="toc" data-toc aria-label="Contents"></nav>
+
+      <h2>1. Eligibility</h2>
+      <p>You must be at least 13 years old to use Vane. By using the App, you confirm that you meet this requirement and that you have the legal capacity to accept these Terms in your country.</p>
+
+      <h2>2. Use of the App</h2>
+      <p>Vane provides fitness and workout tracking services.</p>
+      <p>You agree to use the App only for lawful purposes and in a way that does not:</p>
+      <ul>
+        <li>Harm or disrupt the App or its services</li>
+        <li>Attempt to access unauthorized areas or systems</li>
+        <li>Misuse or manipulate workout data or features</li>
+      </ul>
+      <p>We reserve the right to restrict or terminate access if these Terms are violated.</p>
+
+      <h2>3. User Accounts</h2>
+      <p>To use certain features of Vane, you must create an account.</p>
+      <p>You agree to:</p>
+      <ul>
+        <li>Provide accurate and complete information</li>
+        <li>Maintain the security of your account credentials</li>
+        <li>Be responsible for all activity under your account</li>
+        <li>Notify us promptly if you suspect unauthorized use of your account</li>
+      </ul>
+      <p>You must not share your account with others.</p>
+
+      <h2>4. Fitness Content &amp; Health Disclaimer</h2>
+      <p>Vane allows users to track workouts and fitness progress.</p>
+      <p>You acknowledge that:</p>
+      <ul>
+        <li>All fitness data is user-generated</li>
+        <li>Results may vary between individuals</li>
+        <li>Vane does not provide medical advice, diagnosis, or treatment, and does not guarantee fitness results</li>
+      </ul>
+      <p>You are solely responsible for your physical activity and health decisions.</p>
+      <p class="warn">We strongly recommend consulting a qualified physician before starting any new exercise program, especially if you have a pre-existing medical condition. Stop exercising immediately and seek medical attention if you experience pain, dizziness, or discomfort.</p>
+
+      <h2>5. Your Data</h2>
+      <p>You keep ownership of the workout and account data you enter into the App. You grant us a limited right to store, process, and display that data solely to operate and improve the App for you, as described in our <a href="#privacy">Privacy Policy</a>.</p>
+
+      <h2>6. Subscriptions &amp; Payments</h2>
+      <p>Vane offers paid subscriptions for premium features.</p>
+      <ul>
+        <li>Payments are processed through the Google Play Store</li>
+        <li>Billing, renewal, and cancellation are managed by Google Play. You can manage or cancel a subscription in Google Play under <em>Payments &amp; subscriptions</em></li>
+        <li>Where a subscription renews automatically, it continues until you cancel it, and cancellation takes effect at the end of the current billing period</li>
+        <li>If a free trial or introductory price is offered, its details are shown to you before you subscribe</li>
+        <li>Refunds are subject to Google Play's policies</li>
+        <li>Subscription benefits remain active until the end of the current billing period</li>
+        <li>Deleting your account or uninstalling the App does not cancel a subscription automatically</li>
+      </ul>
+
+      <h2>7. Analytics &amp; Data Usage</h2>
+      <p>We use third-party analytics services, such as Google Analytics, to improve the App.</p>
+      <p>These services may collect:</p>
+      <ul>
+        <li>App usage data</li>
+        <li>Device information</li>
+        <li>Interaction behavior within the App</li>
+      </ul>
+      <p>This data is used solely to improve performance and user experience.</p>
+      <p class="note">For full details on what data we collect and how it is used, please refer to our Privacy Policy.</p>
+
+      <h2>8. Notifications</h2>
+      <p>Vane may send push notifications related to:</p>
+      <ul>
+        <li>Workout updates</li>
+        <li>App features</li>
+        <li>Account-related information</li>
+      </ul>
+      <p>You can disable notifications at any time in your device settings.</p>
+
+      <h2>9. Intellectual Property</h2>
+      <p>All content in Vane, including:</p>
+      <ul>
+        <li>App design</li>
+        <li>Name and logo</li>
+        <li>Features</li>
+        <li>Code and structure</li>
+      </ul>
+      <p>is owned by Vane and its Developer and is protected by intellectual property laws.</p>
+      <p>You may not copy, modify, distribute, sell, or reverse engineer any part of the App.</p>
+
+      <h2>10. Prohibited Activities</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use the App for illegal purposes</li>
+        <li>Attempt to hack or interfere with the system</li>
+        <li>Use bots or automated tools</li>
+        <li>Exploit bugs or vulnerabilities</li>
+        <li>Attempt to access another user's account or data</li>
+      </ul>
+
+      <h2>11. Third-Party Services</h2>
+      <p>The App relies on third-party services such as Google (Sign-In, Google Play, notifications), Supabase, Google Analytics, and RevenueCat. Your use of those services may be subject to their own terms and policies, and we are not responsible for their availability or practices.</p>
+
+      <h2>12. Disclaimer of Warranties</h2>
+      <p>Vane is provided "as is" and "as available," without warranties of any kind, either express or implied.</p>
+      <p>We do not guarantee:</p>
+      <ul>
+        <li>That the App will always be error-free</li>
+        <li>That fitness results will meet expectations</li>
+        <li>That service will be uninterrupted or available at all times</li>
+      </ul>
+      <p>Use of the App is at your own risk.</p>
+
+      <h2>13. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, Vane and its Developer shall not be liable for:</p>
+      <ul>
+        <li>Injuries resulting from workouts or physical activity</li>
+        <li>Data loss</li>
+        <li>Service interruptions</li>
+        <li>Any indirect, incidental, special, or consequential damages arising from use of the App</li>
+      </ul>
+      <p>Nothing in these Terms excludes liability that cannot be excluded under applicable law.</p>
+
+      <h2>14. Termination</h2>
+      <p>We reserve the right to suspend or terminate your access to the App at any time, with or without notice, if we believe you have violated these Terms or engaged in conduct that may harm the App, other users, or third parties.</p>
+      <p>You may also stop using the App and delete your account at any time (see <a href="#delete-account">Delete Account</a>).</p>
+
+      <h2>15. Governing Law</h2>
+      <p>These Terms are governed by the laws of the People's Democratic Republic of Algeria. Any dispute arising from these Terms or your use of the App shall be subject to the jurisdiction of the competent courts of Algeria, without prejudice to any mandatory consumer rights you may have under the law of your country of residence.</p>
+
+      <h2>16. Severability</h2>
+      <p>If any provision of these Terms is found to be invalid, illegal, or unenforceable, that provision shall be deemed severed from these Terms, and the remaining provisions shall continue in full force and effect.</p>
+
+      <h2>17. Changes to Terms</h2>
+      <p>We may update these Terms from time to time.</p>
+      <p>Changes will be reflected by updating the "Last Updated" date above. Continued use of the App after changes are published means you accept the updated Terms.</p>
+
+      <h2>18. Contact Us</h2>
+      <p>If you have any questions about these Terms, contact us at:</p>
+      <ul>
+        <li>Developer: Mohamed Ben Lombark, Ain El Melh, M'Sila, Algeria</li>
+        <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; Back to top</a>
+        <a class="switch-doc" href="#privacy">&larr; Read the Privacy Policy</a>
+      </div>
     </div>
 
-    <p>These Terms and Conditions ("Terms") govern your use of the Spark mobile application ("App," "we," "our," or "us"). By downloading, accessing, or using Spark, you confirm that you have read, understood, and agree to be bound by these Terms. If you do not agree, please do not use the App.</p>
+    <!-- ---------- Arabic ---------- -->
+    <div data-l="ar" lang="ar" dir="rtl" class="lang-block" data-doc="terms">
+      <span class="doc-kicker">قانوني</span>
+      <h1>الشروط والأحكام لتطبيق Vane</h1>
+      <div class="doc-meta">
+        تاريخ السريان: 22 جوان 2026<br>
+        آخر تحديث: 3 ديسمبر 2026
+      </div>
 
-    <h2>1. Use of the App</h2>
-    <p>Spark provides fitness and workout tracking services.</p>
-    <p>You agree to use the App only for lawful purposes and in a way that does not:</p>
-    <ul>
-      <li>Harm or disrupt the App or its services</li>
-      <li>Attempt to access unauthorized areas or systems</li>
-      <li>Misuse or manipulate workout data or features</li>
-    </ul>
-    <p>We reserve the right to restrict or terminate access if these Terms are violated.</p>
+      <p>تحكم هذه الشروط والأحكام («الشروط») استخدامك لتطبيق Vane على نظام أندرويد («التطبيق» أو «نحن»)، الذي يشغّله Mohamed Ben Lombark، وهو مطوّر فردي مقيم في عين الملح، ولاية المسيلة، الجزائر («المطوّر»). بتنزيلك Vane أو الوصول إليه أو استخدامه فإنك تؤكد أنك قرأت هذه الشروط وسياسة الخصوصية وفهمتهما وتوافق على الالتزام بهما. وإن لم توافق فيُرجى عدم استخدام التطبيق.</p>
 
-    <h2>2. User Accounts</h2>
-    <p>To use certain features of Spark, you must create an account.</p>
-    <p>You agree to:</p>
-    <ul>
-      <li>Provide accurate and complete information</li>
-      <li>Maintain the security of your account credentials</li>
-      <li>Be responsible for all activity under your account</li>
-    </ul>
-    <p>You must not share your account with others.</p>
+      <nav class="toc" data-toc aria-label="المحتويات"></nav>
 
-    <h2>3. Fitness Content &amp; Responsibility</h2>
-    <p>Spark allows users to track workouts and fitness progress.</p>
-    <p>You acknowledge that:</p>
-    <ul>
-      <li>All fitness data is user-generated</li>
-      <li>Results may vary between individuals</li>
-      <li>Spark does not provide medical advice or guarantee fitness results</li>
-    </ul>
-    <p>You are solely responsible for your physical activity and health decisions.</p>
-    <p class="note">We strongly recommend consulting a qualified physician before starting any new exercise program, especially if you have a pre-existing medical condition. Stop exercising immediately and seek medical attention if you experience pain, dizziness, or discomfort.</p>
+      <h2>1. الأهلية</h2>
+      <p>يجب ألا يقل عمرك عن 13 عامًا لاستخدام Vane. باستخدامك التطبيق تؤكد أنك تستوفي هذا الشرط وأنك تملك الأهلية القانونية لقبول هذه الشروط في بلدك.</p>
 
-    <h2>4. Subscriptions &amp; Payments</h2>
-    <p>Spark offers paid subscriptions for premium features.</p>
-    <ul>
-      <li>Payments are processed through the Apple App Store and Google Play Store</li>
-      <li>Billing, renewal, and cancellation are managed by the respective platform</li>
-      <li>Refunds are subject to Apple's or Google's policies</li>
-      <li>Subscription benefits remain active until the end of the current billing period</li>
-    </ul>
+      <h2>2. استخدام التطبيق</h2>
+      <p>يقدّم Vane خدمات تتبّع اللياقة والتمارين.</p>
+      <p>توافق على استخدام التطبيق لأغراض مشروعة فقط وبطريقة لا:</p>
+      <ul>
+        <li>تُلحق الضرر بالتطبيق أو خدماته أو تعطّلها</li>
+        <li>تحاول الوصول إلى مناطق أو أنظمة غير مصرّح بها</li>
+        <li>تسيء استخدام بيانات التمارين أو الميزات أو تتلاعب بها</li>
+      </ul>
+      <p>نحتفظ بحق تقييد الوصول أو إنهائه عند مخالفة هذه الشروط.</p>
 
-    <h2>5. Analytics &amp; Data Usage</h2>
-    <p>We use third-party analytics services, such as Google Analytics, to improve the App.</p>
-    <p>These services may collect:</p>
-    <ul>
-      <li>App usage data</li>
-      <li>Device information</li>
-      <li>Interaction behavior within the App</li>
-    </ul>
-    <p>This data is used solely to improve performance and user experience.</p>
-    <p class="note">For full details on what data we collect and how it is used, please refer to our Privacy Policy.</p>
+      <h2>3. حسابات المستخدمين</h2>
+      <p>لاستخدام بعض ميزات Vane عليك إنشاء حساب.</p>
+      <p>توافق على:</p>
+      <ul>
+        <li>تقديم معلومات صحيحة وكاملة</li>
+        <li>الحفاظ على أمان بيانات دخول حسابك</li>
+        <li>تحمّل المسؤولية عن كل نشاط يتم عبر حسابك</li>
+        <li>إخطارنا فورًا إذا اشتبهت في استخدام غير مصرّح به لحسابك</li>
+      </ul>
+      <p>يُمنع عليك مشاركة حسابك مع الآخرين.</p>
 
-    <h2>6. Notifications</h2>
-    <p>Spark may send push notifications related to:</p>
-    <ul>
-      <li>Workout updates</li>
-      <li>App features</li>
-      <li>Account-related information</li>
-    </ul>
-    <p>You can disable notifications at any time in your device settings.</p>
+      <h2>4. المحتوى الرياضي وإخلاء المسؤولية الصحية</h2>
+      <p>يتيح Vane للمستخدمين تتبّع تمارينهم وتقدّمهم الرياضي.</p>
+      <p>تقرّ بأن:</p>
+      <ul>
+        <li>جميع بيانات اللياقة يُدخلها المستخدم بنفسه</li>
+        <li>النتائج قد تختلف من شخص لآخر</li>
+        <li>Vane لا يقدّم نصيحة طبية أو تشخيصًا أو علاجًا، ولا يضمن نتائج رياضية</li>
+      </ul>
+      <p>أنت وحدك المسؤول عن نشاطك البدني وقراراتك الصحية.</p>
+      <p class="warn">ننصحك بشدة باستشارة طبيب مختص قبل البدء بأي برنامج تمارين جديد، خاصةً إذا كنت تعاني من حالة طبية سابقة. توقّف عن التمرين فورًا واطلب العناية الطبية إذا شعرت بألم أو دوار أو انزعاج.</p>
 
-    <h2>7. Intellectual Property</h2>
-    <p>All content in Spark, including:</p>
-    <ul>
-      <li>App design</li>
-      <li>Logo</li>
-      <li>Features</li>
-      <li>Code and structure</li>
-    </ul>
-    <p>is owned by Spark and is protected by intellectual property laws.</p>
-    <p>You may not copy, modify, distribute, or reverse engineer any part of the App.</p>
+      <h2>5. بياناتك</h2>
+      <p>تحتفظ بملكية بيانات التمارين والحساب التي تُدخلها في التطبيق. وتمنحنا حقًا محدودًا في تخزين هذه البيانات ومعالجتها وعرضها لغرض تشغيل التطبيق وتحسينه لصالحك فقط، كما هو موضّح في <a href="#privacy">سياسة الخصوصية</a>.</p>
 
-    <h2>8. Prohibited Activities</h2>
-    <p>You agree not to:</p>
-    <ul>
-      <li>Use the App for illegal purposes</li>
-      <li>Attempt to hack or interfere with the system</li>
-      <li>Use bots or automated tools</li>
-      <li>Exploit bugs or vulnerabilities</li>
-    </ul>
+      <h2>6. الاشتراكات والمدفوعات</h2>
+      <p>يقدّم Vane اشتراكات مدفوعة للميزات المميزة.</p>
+      <ul>
+        <li>تتم معالجة المدفوعات عبر متجر Google Play</li>
+        <li>تُدار الفوترة والتجديد والإلغاء عبر Google Play. يمكنك إدارة الاشتراك أو إلغاؤه من Google Play ضمن «المدفوعات والاشتراكات»</li>
+        <li>إذا كان الاشتراك يتجدد تلقائيًا فإنه يستمر حتى تلغيه، ويسري الإلغاء عند نهاية فترة الفوترة الحالية</li>
+        <li>إذا عُرضت فترة تجريبية مجانية أو سعر تمهيدي فستُعرض تفاصيلها عليك قبل الاشتراك</li>
+        <li>تخضع عمليات استرداد المبالغ لسياسات Google Play</li>
+        <li>تبقى مزايا الاشتراك فعّالة حتى نهاية فترة الفوترة الحالية</li>
+        <li>حذف حسابك أو إلغاء تثبيت التطبيق لا يلغي الاشتراك تلقائيًا</li>
+      </ul>
 
-    <h2>9. Disclaimer of Warranties</h2>
-    <p>Spark is provided "as is" and "as available," without warranties of any kind, either express or implied.</p>
-    <p>We do not guarantee:</p>
-    <ul>
-      <li>That the App will always be error-free</li>
-      <li>That fitness results will meet expectations</li>
-      <li>That service will be uninterrupted or available at all times</li>
-    </ul>
-    <p>Use of the App is at your own risk.</p>
+      <h2>7. التحليلات واستخدام البيانات</h2>
+      <p>نستخدم خدمات تحليلات من أطراف ثالثة، مثل Google Analytics، لتحسين التطبيق.</p>
+      <p>قد تجمع هذه الخدمات:</p>
+      <ul>
+        <li>بيانات استخدام التطبيق</li>
+        <li>معلومات الجهاز</li>
+        <li>سلوك التفاعل داخل التطبيق</li>
+      </ul>
+      <p>تُستخدم هذه البيانات فقط لتحسين الأداء وتجربة المستخدم.</p>
+      <p class="note">للاطلاع على تفاصيل ما نجمعه من بيانات وكيفية استخدامها، يُرجى الرجوع إلى سياسة الخصوصية.</p>
 
-    <h2>10. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by applicable law, Spark and its developers shall not be liable for:</p>
-    <ul>
-      <li>Injuries resulting from workouts or physical activity</li>
-      <li>Data loss</li>
-      <li>Service interruptions</li>
-      <li>Any indirect, incidental, special, or consequential damages arising from use of the App</li>
-    </ul>
+      <h2>8. الإشعارات</h2>
+      <p>قد يرسل Vane إشعارات دفع تتعلق بـ:</p>
+      <ul>
+        <li>تحديثات التمارين</li>
+        <li>ميزات التطبيق</li>
+        <li>المعلومات المتعلقة بالحساب</li>
+      </ul>
+      <p>يمكنك إيقاف الإشعارات في أي وقت من إعدادات جهازك.</p>
 
-    <h2>11. Termination</h2>
-    <p>We reserve the right to suspend or terminate your access to the App at any time, with or without notice, if we believe you have violated these Terms or engaged in conduct that may harm the App, other users, or third parties.</p>
-    <p>You may also stop using the App and delete your account at any time.</p>
+      <h2>9. الملكية الفكرية</h2>
+      <p>إن جميع محتويات Vane، ومنها:</p>
+      <ul>
+        <li>تصميم التطبيق</li>
+        <li>الاسم والشعار</li>
+        <li>الميزات</li>
+        <li>الشيفرة البرمجية وبنيتها</li>
+      </ul>
+      <p>مملوكة لـ Vane ومطوّره ومحمية بقوانين الملكية الفكرية.</p>
+      <p>لا يجوز لك نسخ أي جزء من التطبيق أو تعديله أو توزيعه أو بيعه أو هندسته عكسيًا.</p>
 
-    <h2>12. Severability</h2>
-    <p>If any provision of these Terms is found to be invalid, illegal, or unenforceable, that provision shall be deemed severed from these Terms, and the remaining provisions shall continue in full force and effect.</p>
+      <h2>10. الأنشطة المحظورة</h2>
+      <p>توافق على عدم:</p>
+      <ul>
+        <li>استخدام التطبيق لأغراض غير قانونية</li>
+        <li>محاولة اختراق النظام أو التدخل فيه</li>
+        <li>استخدام البرمجيات الآلية (البوتات) أو الأدوات الآلية</li>
+        <li>استغلال الأخطاء أو الثغرات</li>
+        <li>محاولة الوصول إلى حساب مستخدم آخر أو بياناته</li>
+      </ul>
 
-    <h2>13. Changes to Terms</h2>
-    <p>We may update these Terms from time to time.</p>
-    <p>Changes will be reflected by updating the "Last Updated" date above. Continued use of the App after changes are published means you accept the updated Terms.</p>
+      <h2>11. خدمات الأطراف الثالثة</h2>
+      <p>يعتمد التطبيق على خدمات من أطراف ثالثة مثل Google (تسجيل الدخول وGoogle Play والإشعارات) وSupabase وGoogle Analytics وRevenueCat. قد يخضع استخدامك لتلك الخدمات لشروطها وسياساتها الخاصة، ولسنا مسؤولين عن توافرها أو ممارساتها.</p>
 
-    <h2>14. Contact Us</h2>
-    <p>If you have any questions about these Terms, contact us at:</p>
-    <ul>
-      <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
-    </ul>
+      <h2>12. إخلاء المسؤولية عن الضمانات</h2>
+      <p>يُقدَّم Vane «كما هو» و«حسب توافره»، دون أي ضمانات من أي نوع، صريحة كانت أم ضمنية.</p>
+      <p>نحن لا نضمن:</p>
+      <ul>
+        <li>أن يكون التطبيق خاليًا من الأخطاء دائمًا</li>
+        <li>أن تحقق النتائج الرياضية توقعاتك</li>
+        <li>أن تكون الخدمة متواصلة أو متاحة في جميع الأوقات</li>
+      </ul>
+      <p>استخدامك للتطبيق على مسؤوليتك الخاصة.</p>
 
-    <div class="doc-footer">
-      <a class="back-top" href="#top">&uarr; Back to top</a>
-      <a class="switch-doc" href="#privacy">&larr; Read the Privacy Policy</a>
+      <h2>13. حدود المسؤولية</h2>
+      <p>إلى أقصى حد يسمح به القانون المعمول به، لا يتحمّل Vane ولا مطوّره المسؤولية عن:</p>
+      <ul>
+        <li>الإصابات الناتجة عن التمارين أو النشاط البدني</li>
+        <li>فقدان البيانات</li>
+        <li>انقطاع الخدمة</li>
+        <li>أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية ناتجة عن استخدام التطبيق</li>
+      </ul>
+      <p>لا تستثني هذه الشروط أي مسؤولية لا يجوز استثناؤها بموجب القانون المعمول به.</p>
+
+      <h2>14. الإنهاء</h2>
+      <p>نحتفظ بحق تعليق وصولك إلى التطبيق أو إنهائه في أي وقت، مع إشعار أو دونه، إذا رأينا أنك خالفت هذه الشروط أو قمت بسلوك قد يضر بالتطبيق أو بالمستخدمين الآخرين أو بأطراف ثالثة.</p>
+      <p>يمكنك أيضًا التوقف عن استخدام التطبيق وحذف حسابك في أي وقت (انظر <a href="#delete-account">حذف الحساب</a>).</p>
+
+      <h2>15. القانون الواجب التطبيق</h2>
+      <p>تخضع هذه الشروط لقوانين الجمهورية الجزائرية الديمقراطية الشعبية. وأي نزاع ينشأ عن هذه الشروط أو عن استخدامك للتطبيق يخضع لاختصاص المحاكم الجزائرية المختصة، دون الإخلال بأي حقوق إلزامية للمستهلك قد تتمتع بها بموجب قانون بلد إقامتك.</p>
+
+      <h2>16. قابلية الفصل</h2>
+      <p>إذا تبيّن أن أي حكم من أحكام هذه الشروط باطل أو غير قانوني أو غير قابل للتنفيذ، فيُعدّ هذا الحكم مفصولًا عن الشروط، وتظل باقي الأحكام سارية المفعول بالكامل.</p>
+
+      <h2>17. التغييرات على الشروط</h2>
+      <p>قد نحدّث هذه الشروط من وقت لآخر.</p>
+      <p>ستظهر التغييرات بتحديث تاريخ «آخر تحديث» أعلاه. ويعني استمرارك في استخدام التطبيق بعد نشر التغييرات قبولك للشروط المحدّثة.</p>
+
+      <h2>18. تواصل معنا</h2>
+      <p>إذا كانت لديك أي أسئلة حول هذه الشروط، تواصل معنا عبر:</p>
+      <ul>
+        <li>المطوّر: Mohamed Ben Lombark، عين الملح، المسيلة، الجزائر</li>
+        <li>البريد الإلكتروني: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; العودة إلى الأعلى</a>
+        <a class="switch-doc" href="#privacy">&rarr; قراءة سياسة الخصوصية</a>
+      </div>
     </div>
+
   </div>
 </section>
+
 <!-- ===================== DELETE ACCOUNT ===================== -->
 <section class="doc-section" id="delete-account">
   <div class="doc-wrap">
-    <span class="doc-kicker">Legal</span>
-    <h1>How to Delete Your Account</h1>
-    <div class="doc-meta">
-      Effective Date: June 22, 2026<br>
-      Last Updated: June 22, 2026
+
+    <!-- ---------- English ---------- -->
+    <div data-l="en" lang="en" dir="ltr" class="lang-block" data-doc="delete">
+      <span class="doc-kicker">Legal</span>
+      <h1>How to Delete Your Vane Account</h1>
+      <div class="doc-meta">
+        Effective Date: June 22, 2026<br>
+        Last Updated: December 3, 2026
+      </div>
+
+      <p>You can permanently delete your Vane account and all data associated with it at any time, either directly in the App or by sending us a request.</p>
+
+      <h2>1. Delete from Inside the App</h2>
+      <ol>
+        <li>Open the <strong>Vane</strong> app</li>
+        <li>Go to the <strong>Profile</strong> tab</li>
+        <li>Tap the <strong>Settings</strong> icon at the top</li>
+        <li>Go to the <strong>Account</strong> section</li>
+        <li>Tap <strong>Delete Account</strong></li>
+        <li>Confirm the deletion when prompted</li>
+      </ol>
+      <p class="note">Path: <code>Profile &gt; Settings (top icon) &gt; Account &gt; Delete Account</code></p>
+
+      <h2>2. Request Deletion Without the App</h2>
+      <p>If you can no longer open the App (for example, you uninstalled it or lost your device), you can ask us to delete your account and data by email:</p>
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="mailto:mblwork.me@gmail.com?subject=Vane%20-%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20Vane%20account%20and%20all%20associated%20data.%0D%0A%0D%0ARegistered%20email%20address%3A%20">Email a deletion request</a>
+      </div>
+      <ol>
+        <li>Send the email <strong>from the address registered on your Vane account</strong> (this is how we verify that the account is yours)</li>
+        <li>Use the subject <code>Vane - Account Deletion Request</code></li>
+        <li>State the email address used for your account, and we will delete the account and its data once the request is verified</li>
+      </ol>
+
+      <h2>3. What Gets Deleted</h2>
+      <p>Once your deletion is complete, all data associated with your account will be deleted, including:</p>
+      <ul>
+        <li>Your account information (name, email, gender, weight)</li>
+        <li>All workout and exercise history</li>
+        <li>App preferences and notification settings</li>
+      </ul>
+      <p>Your data is removed from active systems immediately. Encrypted backup copies may remain for up to 15 days, after which they are permanently deleted, in line with our <a href="#privacy">Privacy Policy</a>.</p>
+      <p class="note">Information that Google Play or RevenueCat must keep about a purchase (for example, for tax or fraud-prevention purposes) is held by those providers under their own policies.</p>
+
+      <h2>4. Active Subscriptions</h2>
+      <p class="warn">Deleting your account does not cancel an active subscription. Cancel it separately in Google Play (<em>Payments &amp; subscriptions &gt; Subscriptions &gt; Vane &gt; Cancel</em>) to avoid further charges. This action is permanent and cannot be undone.</p>
+
+      <h2>5. Need Help?</h2>
+      <p>If you're unable to delete your account, or have any questions, contact us at:</p>
+      <ul>
+        <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; Back to top</a>
+        <a class="switch-doc" href="#privacy">&larr; Read the Privacy Policy</a>
+      </div>
     </div>
- 
-    <p>You can permanently delete your Spark account and all data associated with it directly from within the app, at any time.</p>
- 
-    <h2>1. Steps to Delete Your Account</h2>
-    <ul>
-      <li>Open the <strong>Spark</strong> app</li>
-      <li>Go to the <strong>Profile</strong> tab</li>
-      <li>Tap the <strong>Settings</strong> icon at the top</li>
-      <li>Go to the <strong>Account</strong> section</li>
-      <li>Tap <strong>Delete Account</strong></li>
-      <li>Confirm the deletion when prompted</li>
-    </ul>
-    <p class="note">Path: <code>Profile &gt; Settings (top icon) &gt; Account &gt; Delete Account</code></p>
- 
-    <h2>2. What Gets Deleted</h2>
-    <p>Once you confirm, all data associated with your account will be deleted, including:</p>
-    <ul>
-      <li>Your account information (name, email, gender, weight)</li>
-      <li>All workout and exercise history</li>
-      <li>App preferences and notification settings</li>
-    </ul>
-    <p>Your data is removed from active systems immediately. Encrypted backup copies may remain for up to 15 days, after which they are permanently deleted, in line with our <a href="#privacy">Privacy Policy</a>.</p>
-    <p class="note">This action is permanent and cannot be undone. Deleting your account does not automatically cancel an active subscription — subscriptions must be cancelled separately through the Apple App Store or Google Play Store.</p>
- 
-    <h2>3. Need Help?</h2>
-    <p>If you're unable to delete your account from within the app, or have any questions, contact us at:</p>
-    <ul>
-      <li>Email: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
-    </ul>
- 
-    <div class="doc-footer">
-      <a class="back-top" href="#top">&uarr; Back to top</a>
-      <a class="switch-doc" href="#privacy">&larr; Read the Privacy Policy</a>
+
+    <!-- ---------- Arabic ---------- -->
+    <div data-l="ar" lang="ar" dir="rtl" class="lang-block" data-doc="delete">
+      <span class="doc-kicker">قانوني</span>
+      <h1>كيفية حذف حسابك في Vane</h1>
+      <div class="doc-meta">
+        تاريخ السريان: 22 جوان 2026<br>
+        آخر تحديث: 3 ديسمبر 2026
+      </div>
+
+      <p>يمكنك في أي وقت حذف حسابك في Vane وجميع البيانات المرتبطة به نهائيًا، إما مباشرة من داخل التطبيق أو بإرسال طلب إلينا.</p>
+
+      <h2>1. الحذف من داخل التطبيق</h2>
+      <ol>
+        <li>افتح تطبيق <strong>Vane</strong></li>
+        <li>اذهب إلى تبويب <strong>الملف الشخصي (Profile)</strong></li>
+        <li>اضغط على أيقونة <strong>الإعدادات (Settings)</strong> في الأعلى</li>
+        <li>اذهب إلى قسم <strong>الحساب (Account)</strong></li>
+        <li>اضغط على <strong>حذف الحساب (Delete Account)</strong></li>
+        <li>أكّد الحذف عند ظهور رسالة التأكيد</li>
+      </ol>
+      <p class="note">المسار: <code>Profile &gt; Settings (top icon) &gt; Account &gt; Delete Account</code></p>
+
+      <h2>2. طلب الحذف دون استخدام التطبيق</h2>
+      <p>إذا لم تعد قادرًا على فتح التطبيق (مثلًا بعد إلغاء تثبيته أو فقدان جهازك)، يمكنك أن تطلب منا حذف حسابك وبياناتك عبر البريد الإلكتروني:</p>
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="mailto:mblwork.me@gmail.com?subject=Vane%20-%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20Vane%20account%20and%20all%20associated%20data.%0D%0A%0D%0ARegistered%20email%20address%3A%20">إرسال طلب حذف بالبريد</a>
+      </div>
+      <ol>
+        <li>أرسل الرسالة <strong>من البريد المسجّل في حسابك على Vane</strong> (بهذه الطريقة نتحقق أن الحساب لك)</li>
+        <li>استخدم العنوان <code>Vane - Account Deletion Request</code></li>
+        <li>اذكر البريد الإلكتروني المستخدم في حسابك، وسنحذف الحساب وبياناته بعد التحقق من الطلب</li>
+      </ol>
+
+      <h2>3. ما الذي يُحذف</h2>
+      <p>بعد اكتمال الحذف، تُحذف جميع البيانات المرتبطة بحسابك، ومنها:</p>
+      <ul>
+        <li>معلومات حسابك (الاسم، البريد الإلكتروني، الجنس، الوزن)</li>
+        <li>كل سجلّ التمارين</li>
+        <li>تفضيلات التطبيق وإعدادات الإشعارات</li>
+      </ul>
+      <p>تُزال بياناتك من الأنظمة النشطة فورًا. وقد تبقى نسخ احتياطية مشفّرة لمدة تصل إلى 15 يومًا، ثم تُحذف نهائيًا، وفق <a href="#privacy">سياسة الخصوصية</a>.</p>
+      <p class="note">أما المعلومات التي يجب أن يحتفظ بها Google Play أو RevenueCat عن عملية شراء (مثلًا لأغراض ضريبية أو لمنع الاحتيال) فتبقى لدى هذين المزوّدين وفق سياساتهما الخاصة.</p>
+
+      <h2>4. الاشتراكات الفعّالة</h2>
+      <p class="warn">حذف حسابك لا يلغي الاشتراك الفعّال. ألغِه بشكل منفصل من Google Play (<em>المدفوعات والاشتراكات &gt; الاشتراكات &gt; Vane &gt; إلغاء</em>) لتجنّب أي مبالغ إضافية. هذا الإجراء نهائي ولا يمكن التراجع عنه.</p>
+
+      <h2>5. هل تحتاج إلى مساعدة؟</h2>
+      <p>إذا لم تتمكن من حذف حسابك أو كانت لديك أسئلة، تواصل معنا عبر:</p>
+      <ul>
+        <li>البريد الإلكتروني: <a href="mailto:mblwork.me@gmail.com">mblwork.me@gmail.com</a></li>
+      </ul>
+
+      <div class="doc-footer">
+        <a class="back-top" href="#top">&uarr; العودة إلى الأعلى</a>
+        <a class="switch-doc" href="#privacy">&rarr; قراءة سياسة الخصوصية</a>
+      </div>
     </div>
+
   </div>
 </section>
+
 <footer class="site-footer">
-  &copy; 2026 Spark. All rights reserved.
+  <span data-l="en">&copy; 2026 Vane. All rights reserved.</span>
+  <span data-l="ar">&copy; 2026 Vane. جميع الحقوق محفوظة.</span>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var TITLES = {
+    en: "Vane — Privacy Policy, Terms & Account Deletion",
+    ar: "Vane — سياسة الخصوصية والشروط وحذف الحساب"
+  };
+  var TOC_TITLE = { en: "Contents", ar: "المحتويات" };
+  var buttons = document.querySelectorAll(".lang-switch button");
+
+  // Build a table of contents for every language block from its <h2> headings.
+  document.querySelectorAll(".lang-block").forEach(function (block) {
+    var toc = block.querySelector("[data-toc]");
+    if (!toc) return;
+    var lang = block.getAttribute("lang");
+    var doc = block.getAttribute("data-doc");
+    var title = document.createElement("p");
+    title.className = "toc-title";
+    title.textContent = TOC_TITLE[lang];
+    var list = document.createElement("ol");
+    block.querySelectorAll("h2").forEach(function (h, i) {
+      var id = doc + "-" + lang + "-" + (i + 1);
+      h.id = id;
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    toc.appendChild(title);
+    toc.appendChild(list);
+  });
+
+  function apply(lang, save) {
+    if (lang !== "ar") lang = "en";
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = TITLES[lang];
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set") === lang ? "true" : "false");
+    });
+    if (save) { try { localStorage.setItem("vane-legal-lang", lang); } catch (e) {} }
+  }
+
+  var initial = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null;
+    try { saved = localStorage.getItem("vane-legal-lang"); } catch (e) {}
+    if (q === "ar" || q === "en") initial = q;
+    else if (saved === "ar" || saved === "en") initial = saved;
+    else if ((navigator.language || "").toLowerCase().indexOf("ar") === 0) initial = "ar";
+  } catch (e) {}
+  apply(initial, false);
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-set"), true); });
+  });
+
+  // If the page was opened on a #hash, re-scroll once the language layout has settled.
+  if (location.hash) {
+    window.addEventListener("load", function () {
+      var el = document.getElementById(location.hash.slice(1));
+      if (el) el.scrollIntoView();
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
